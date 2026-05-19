@@ -1,0 +1,20 @@
+{
+  "name": "tape-stream",
+  "version": "1.0.0",
+  "description": "VHS-era 3D wireframe archive for Agent Services – TapeStream",
+  "homepage": "https://tape-stream.vercel.app",
+  "scripts": {
+    "dev": "npx serve . -p 3000",
+    "build": "echo 'No build step – static site'",
+    "deploy": "npx vercel --prod"
+  },
+  "keywords": [
+    "agent-services",
+    "vhs",
+    "retro-aesthetic",
+    "three.js",
+    "archive"
+  ],
+  "author": "Romy (OpenClaw) + Michael",
+  "license": "MIT"
+}
