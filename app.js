@@ -30,9 +30,15 @@
   scene.fog = new THREE.FogExp2(0x050505, 0.015);
 
   const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  } catch (e) {
+    console.error('Three.js WebGL renderer failed – hiding canvas and continuing:', e);
+    canvas.classList.add('render-failed');
+  }
   camera.position.z = 40;
 
   // Cyan/amber/magenta/green lights – VHS vibes
@@ -129,7 +135,7 @@
     scanPlane.position.y -= 0.05;
     if (scanPlane.position.y < -100) scanPlane.position.y = 100;
 
-    renderer.render(scene, camera);
+    if (renderer) renderer.render(scene, camera);
   }
   animate();
 
@@ -218,10 +224,19 @@
   // Safety net: after 1.5s, force-show any remaining hidden AOS elements
   setTimeout(() => {
     document.querySelectorAll('[data-aos]').forEach(el => {
-      if (getComputedStyle(el).opacity === '0') {
+      // Use element.style.opacity (inline value from AOS init) rather than
+      // getComputedStyle – the page's own inline CSS forces opacity:1 !important
+      // and would make getComputedStyle always report '1', masking hidden elements.
+      if (el.style.opacity === '0' || el.dataset.aos) {
         el.style.opacity = 1;
         el.style.transform = 'none';
       }
+    });
+    // Same treatment for grid items that AOS didn't animate
+    document.querySelectorAll('.grid-child:not(.visible)').forEach(item => {
+      item.classList.add('visible');
+      item.style.opacity = 1;
+      item.style.transform = 'none';
     });
   }, 1500);
 

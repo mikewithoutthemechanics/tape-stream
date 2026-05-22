@@ -56,7 +56,10 @@
       body { background:#050505!important; color:#33ff00!important; }
       [data-aos] { opacity:1!important; transform:none!important; }
       .grid-child { opacity:1!important; transform:none!important; }
-      .transition-overlay { opacity:0!important; pointer-events:none!important; }
+      /* If Three.js fails to initialise the WebGL renderer this class is toggled
+         on the canvas so the page content above it remains visible instead of
+         showing a solid black rectangle. */
+      #bg3d.render-failed { opacity:0!important; pointer-events:none!important; }
     </style>
   </head>
 
